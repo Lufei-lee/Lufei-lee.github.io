@@ -9,7 +9,7 @@ const friends = [
     name: 'MellowBlog',
     description: { zh: '你好，这里是MellowBlog', en: 'Hello, this is MellowBlog' },
     icon: '/friends/mellowblog.jpg',
-    url: 'https://mellowwinds.com/',
+    url: 'https://blog.mellowwinds.com/',
   },
   {
     name: 'Kai',
