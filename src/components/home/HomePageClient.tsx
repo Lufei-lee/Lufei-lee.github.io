@@ -1,6 +1,7 @@
 'use client';
 
 import { futuresReport as report } from '@/lib/futuresReport';
+import Notebook from '@/components/home/Notebook';
 import Profile from '@/components/home/Profile';
 import Guestbook from '@/components/home/Guestbook';
 import FriendLinks from '@/components/home/FriendLinks';
@@ -216,7 +217,11 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
 
           <section id="articles" className="scroll-mt-28">
             <h2 className="section-title">{locale === 'zh' ? '文章' : 'Articles'}</h2>
-            <h3 className="mt-7 font-serif text-2xl font-semibold">{zh ? '本站发布' : 'Published here'}</h3>
+            <div className="mt-7 flex flex-wrap items-baseline justify-between gap-3">
+              <h3 className="font-serif text-2xl font-semibold">{zh ? '本站创作' : 'Original writing'}</h3>
+              <a href={zh ? '/author/' : '/author/?lang=en'} className="text-sm underline">{zh ? '作者写作台' : 'Author desk'}</a>
+            </div>
+            <Notebook zh={zh} />
             <article className="mt-4 flex flex-col-reverse gap-5 rounded-xl border border-amber-700/25 bg-amber-50/40 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:bg-slate-800/50">
               <div>
                 <p className="text-sm text-amber-800 dark:text-amber-300">{zh ? '研究报告 · PDF · 15 页' : 'Research report · Chinese PDF · 15 pages'}</p>
@@ -225,7 +230,6 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                 <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{zh ? '本站发布' : 'Published here'} <time>{report.published}</time> · {zh ? '最近更新' : 'Updated'} <time>{report.updated}</time></p>
                 <div className="mt-5 flex flex-wrap gap-5 text-sm font-semibold text-amber-800 dark:text-amber-300">
                   <a className="underline" href={report.path}>{zh ? '在线阅读' : 'Read online'} →</a>
-                  <a className="underline" href={report.file} download>{zh ? '下载 PDF' : 'Download PDF'}</a>
                 </div>
               </div>
               <Image src="/reports/futures-cover.webp" alt="" width={340} height={480} className="hidden w-24 -rotate-2 rounded-sm shadow-md sm:block" />

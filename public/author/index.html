@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>作者写作台 · Lufei</title>
+<link rel="stylesheet" href="./editor.css"><script defer src="./editor.js"></script></head>
+<body><main>
+<a href="/#articles" data-en="← Back to articles">← 返回文章</a>
+<h1 data-en="Author desk">作者写作台</h1>
+<form id="editor">
+<label for="entry" data-en="Choose a draft or a published note">选择作品</label>
+<select id="entry"><option value="" data-en="New note">新建随笔</option></select>
+<label for="title" data-en="Title">标题</label><input id="title" maxlength="180" required>
+<label for="body" data-en="Text">正文</label><textarea id="body" rows="14" maxlength="80000" required></textarea>
+<p data-en="Drafts are kept in this tab. Publishing makes the text public.">草稿保存在当前标签页。发布后正文将对所有访客公开。</p>
+<details id="identity"><summary data-en="Author credentials">作者身份验证</summary>
+<p data-en="Use a fine-grained GitHub token limited to the website repository, with Contents read and write. The token is sent only to GitHub and is never saved.">使用仅授权网站仓库、具有 Contents 读写权限的 GitHub 细粒度令牌。令牌仅发送至 GitHub，不会保存。</p>
+<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer" data-en="Create a GitHub token">在 GitHub 创建令牌</a>
+<label for="key" data-en="GitHub token">GitHub 令牌</label><input type="password" id="key" autocomplete="off" spellcheck="false">
+</details>
+<button type="submit" data-en="Publish">发布</button>
+<p id="status" role="status"></p>
+</form></main></body></html>
