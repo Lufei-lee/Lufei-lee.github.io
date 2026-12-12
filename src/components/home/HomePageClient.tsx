@@ -148,6 +148,11 @@ const zhihuSeries = [
   }
 ];
 
+const sortedZhihuSeries = zhihuSeries.map(series => ({
+  ...series,
+  parts: [...series.parts].sort((a, b) => b.listed.localeCompare(a.listed)),
+})).sort((a, b) => b.parts[0].listed.localeCompare(a.parts[0].listed));
+
 const copy = {
   zh: {
     about: '关于',
@@ -158,10 +163,10 @@ const copy = {
     interests: '研究与探索',
     interestLead: '从宇宙的大尺度结构、暗物质与暗能量，到机器学习与金融市场、数字资产——在不同尺度的复杂系统中，从数据中发现结构，以模型理解规律。',
     areas: [
-      { title: '宇宙学与大尺度结构', description: '从热大爆炸、宇宙膨胀到引力塑造的宇宙网。', href: '/cosmology/', image: '/topics/wmap-timeline.jpg' },
-      { title: '暗物质与暗能量', description: '理解不可见质量、结构形成与宇宙加速膨胀。', href: '/dark-matter-dark-energy/', image: '/topics/dark-matter-dark-energy.webp' },
-      { title: '机器学习', description: '理解神经网络、梯度优化、泛化与科学验证。', href: '/machine-learning/', image: '/topics/neural-network.svg' },
-      { title: '金融市场与数字资产', description: '探索股票、组合风险、市场效率与加密网络。', href: '/finance/', image: '/topics/efficient-frontier.jpg' },
+      { title: '宇宙学与大尺度结构', description: '从热大爆炸、宇宙膨胀到引力塑造的宇宙网。', href: '/cosmology/', published: '2026-10-04', image: '/topics/wmap-timeline.jpg' },
+      { title: '暗物质与暗能量', description: '理解不可见质量、结构形成与宇宙加速膨胀。', href: '/dark-matter-dark-energy/', published: '2026-10-04', image: '/topics/dark-matter-dark-energy.webp' },
+      { title: '机器学习', description: '理解神经网络、梯度优化、泛化与科学验证。', href: '/machine-learning/', published: '2026-10-04', image: '/topics/neural-network.svg' },
+      { title: '金融市场与数字资产', description: '探索股票、组合风险、市场效率与加密网络。', href: '/finance/', published: '2026-10-23', image: '/topics/efficient-frontier.jpg' },
     ],
     profile: '教育经历',
     education: [['2022–2027', '上海交通大学', '本科生'], ['2027–', '上海交通大学', '博士生 · 即将开始']],
@@ -175,10 +180,10 @@ const copy = {
     interests: 'Research & Exploration',
     interestLead: 'From large-scale cosmic structure, dark matter and dark energy to machine learning, financial markets and digital assets—finding structure in data and understanding patterns through models across complex systems at different scales.',
     areas: [
-      { title: 'Cosmology & Large-scale Structure', description: 'From the hot Big Bang and expansion to the gravitational cosmic web.', href: '/cosmology/', image: '/topics/wmap-timeline.jpg' },
-      { title: 'Dark Matter & Dark Energy', description: 'Invisible mass, structure formation, and the accelerated expansion of the Universe.', href: '/dark-matter-dark-energy/', image: '/topics/dark-matter-dark-energy.webp' },
-      { title: 'Machine Learning', description: 'Neural networks, gradient optimization, generalization, and scientific validation.', href: '/machine-learning/', image: '/topics/neural-network.svg' },
-      { title: 'Financial Markets & Digital Assets', description: 'Stocks, portfolio risk, market efficiency, and crypto networks.', href: '/finance/', image: '/topics/efficient-frontier.jpg' },
+      { title: 'Cosmology & Large-scale Structure', description: 'From the hot Big Bang and expansion to the gravitational cosmic web.', href: '/cosmology/', published: '2026-10-04', image: '/topics/wmap-timeline.jpg' },
+      { title: 'Dark Matter & Dark Energy', description: 'Invisible mass, structure formation, and the accelerated expansion of the Universe.', href: '/dark-matter-dark-energy/', published: '2026-10-04', image: '/topics/dark-matter-dark-energy.webp' },
+      { title: 'Machine Learning', description: 'Neural networks, gradient optimization, generalization, and scientific validation.', href: '/machine-learning/', published: '2026-10-04', image: '/topics/neural-network.svg' },
+      { title: 'Financial Markets & Digital Assets', description: 'Stocks, portfolio risk, market efficiency, and crypto networks.', href: '/finance/', published: '2026-10-23', image: '/topics/efficient-frontier.jpg' },
     ],
     profile: 'Education',
     education: [['2022–2027', 'Shanghai Jiao Tong University', 'Undergraduate student'], ['2027–', 'Shanghai Jiao Tong University', 'PhD student · Upcoming']],
@@ -250,13 +255,13 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
               </label>
             </div>
             <div className="mt-7 flex flex-wrap items-baseline justify-between gap-3">
-              <h3 className="font-serif text-2xl font-semibold">{zh ? '本站创作' : 'Original writing'}</h3>
+              <h3 className="font-serif text-2xl font-semibold sm:text-3xl">{zh ? '本站创作' : 'Original writing'}</h3>
               <a href={zh ? 'https://lufei-author.gkp4hw42yr.workers.dev/' : 'https://lufei-author.gkp4hw42yr.workers.dev/?lang=en'} className="text-sm underline">{zh ? '作者写作台' : 'Author desk'}</a>
             </div>
             <article className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-amber-700/25 border-l-4 border-l-amber-600 bg-amber-50/40 p-4 sm:px-6 dark:bg-slate-800/50">
               <div>
                 <p className="text-sm text-amber-800 dark:text-amber-300">{zh ? '研究报告 · PDF · 15 页' : 'Research report · Chinese PDF · 15 pages'}</p>
-                <h4 className="mt-2 font-serif text-2xl font-semibold"><a href={report.path}>{report.title[lang]}</a></h4>
+                <h4 className="mt-2 font-serif text-xl font-semibold sm:text-2xl"><a href={report.path}>{report.title[lang]}</a></h4>
                 <p className="mt-2">{report.subtitle[lang]}</p>
                 {showDates && <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{zh ? '本站发布' : 'Published here'} <time>{report.published}</time> · {zh ? '最近更新' : 'Updated'} <time>{report.updated}</time></p>}
                 <div className="mt-3 flex flex-wrap gap-5 text-sm font-semibold text-amber-800 dark:text-amber-300">
@@ -265,23 +270,23 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
               </div>
               <Image src="/reports/futures-cover.webp" alt="" width={340} height={480} className="hidden w-20 shrink-0 rounded-sm shadow-md sm:block" />
             </article>
-            <h4 className="mt-6 mb-2 font-semibold text-slate-600 dark:text-slate-300">{zh ? '科普长文' : 'Science essays'}</h4>
+            <h4 className="mt-6 mb-2 font-serif text-xl font-semibold">{zh ? '科普长文' : 'Science essays'}</h4>
             <ul className="grid gap-x-6 sm:grid-cols-2">
-              {text.areas.map(area => (
+              {[...text.areas].sort((a, b) => b.published.localeCompare(a.published)).map(area => (
                 <li key={area.href} className="border-t border-slate-200 dark:border-slate-700">
                   <a className="flex min-h-11 items-center justify-between gap-3 py-2 font-medium hover:underline" href={area.href}>{area.title}<span aria-hidden="true" className="text-amber-700 dark:text-amber-300">→</span></a>
-                  {showDates && <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{zh ? '文章 · 本站发布' : 'Essay · Published here'} <time>{area.href === '/finance/' ? '2026-10-23' : '2026-10-04'}</time> · {zh ? '最近更新' : 'Updated'} <time>2026-10-28</time></p>}
+                  {showDates && <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{zh ? '文章 · 本站发布' : 'Essay · Published here'} <time>{area.published}</time> · {zh ? '最近更新' : 'Updated'} <time>2026-10-28</time></p>}
                 </li>
               ))}
             </ul>
             <Notebook zh={zh} showDates={showDates} />
 
-            <h3 className="mt-9 font-serif text-2xl font-semibold">{zh ? '知乎专栏文章' : 'Zhihu column'}</h3>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{zh ? '物理学习笔记与习题解答。' : 'Physics notes and worked problems in Chinese.'}</p>
+            <h3 className="mt-9 font-serif text-2xl font-semibold sm:text-3xl">{zh ? '知乎专栏文章' : 'Zhihu column'}</h3>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{zh ? '按本站收录日期由新到旧排列，同日收录的文章按篇序阅读。' : 'Newest listings first. Parts listed on the same day follow their reading order.'}</p>
             <ul className="mt-4 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-700 dark:border-slate-700">
-              {zhihuSeries.map(series => (
+              {sortedZhihuSeries.map(series => (
                 <li key={series.en} className="grid items-baseline gap-x-4 gap-y-1 py-3 md:grid-cols-[minmax(8rem,1fr)_minmax(0,2fr)]">
-                  <h4 className="font-semibold">{series[lang]}</h4>
+                  <h4 className="font-serif text-xl font-semibold">{series[lang]}</h4>
                   <ul className="flex flex-wrap gap-x-2 gap-y-1">
                     {series.parts.map(part => (
                       <li key={part.url}>
