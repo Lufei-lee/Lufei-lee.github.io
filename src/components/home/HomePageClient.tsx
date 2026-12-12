@@ -219,7 +219,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
             <h2 className="section-title">{locale === 'zh' ? '文章' : 'Articles'}</h2>
             <div className="mt-7 flex flex-wrap items-baseline justify-between gap-3">
               <h3 className="font-serif text-2xl font-semibold">{zh ? '本站创作' : 'Original writing'}</h3>
-              <a href={zh ? '/author/' : '/author/?lang=en'} className="text-sm underline">{zh ? '作者写作台' : 'Author desk'}</a>
+              <a href={zh ? 'https://lufei-author.gkp4hw42yr.workers.dev/' : 'https://lufei-author.gkp4hw42yr.workers.dev/?lang=en'} className="text-sm underline">{zh ? '作者写作台' : 'Author desk'}</a>
             </div>
             <Notebook zh={zh} />
             <article className="mt-4 flex flex-col-reverse gap-5 rounded-xl border border-amber-700/25 bg-amber-50/40 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:bg-slate-800/50">
