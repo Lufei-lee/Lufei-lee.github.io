@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { futuresReport as report } from '@/lib/futuresReport';
 import Notebook from '@/components/home/Notebook';
 import Profile from '@/components/home/Profile';
@@ -161,6 +162,7 @@ const copy = {
 };
 
 export default function HomePageClient({ dataByLocale, defaultLocale }: HomePageClientProps) {
+  const [showDates, setShowDates] = useState(false);
   const locale = useLocaleStore((state) => state.locale);
   const fallback = dataByLocale[defaultLocale] || Object.values(dataByLocale)[0];
   const data = dataByLocale[locale] || fallback;
@@ -216,18 +218,24 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
           </section>
 
           <section id="articles" className="scroll-mt-28">
-            <h2 className="section-title">{locale === 'zh' ? '文章' : 'Articles'}</h2>
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+              <h2 className="section-title">{zh ? '文章' : 'Articles'}</h2>
+              <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+                <input type="checkbox" checked={showDates} onChange={event => setShowDates(event.target.checked)} className="size-4 accent-amber-700" />
+                {zh ? '显示日期' : 'Show dates'}
+              </label>
+            </div>
             <div className="mt-7 flex flex-wrap items-baseline justify-between gap-3">
               <h3 className="font-serif text-2xl font-semibold">{zh ? '本站创作' : 'Original writing'}</h3>
               <a href={zh ? 'https://lufei-author.gkp4hw42yr.workers.dev/' : 'https://lufei-author.gkp4hw42yr.workers.dev/?lang=en'} className="text-sm underline">{zh ? '作者写作台' : 'Author desk'}</a>
             </div>
-            <Notebook zh={zh} />
+            <Notebook zh={zh} showDates={showDates} />
             <article className="mt-4 flex flex-col-reverse gap-5 rounded-xl border border-amber-700/25 bg-amber-50/40 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:bg-slate-800/50">
               <div>
                 <p className="text-sm text-amber-800 dark:text-amber-300">{zh ? '研究报告 · PDF · 15 页' : 'Research report · Chinese PDF · 15 pages'}</p>
                 <h4 className="mt-2 font-serif text-2xl font-semibold"><a href={report.path}>{report.title[lang]}</a></h4>
                 <p className="mt-2">{report.subtitle[lang]}</p>
-                <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{zh ? '本站发布' : 'Published here'} <time>{report.published}</time> · {zh ? '最近更新' : 'Updated'} <time>{report.updated}</time></p>
+                {showDates && <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{zh ? '本站发布' : 'Published here'} <time>{report.published}</time> · {zh ? '最近更新' : 'Updated'} <time>{report.updated}</time></p>}
                 <div className="mt-5 flex flex-wrap gap-5 text-sm font-semibold text-amber-800 dark:text-amber-300">
                   <a className="underline" href={report.path}>{zh ? '在线阅读' : 'Read online'} →</a>
                 </div>
@@ -238,19 +246,19 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
               {text.areas.map(area => (
                 <li key={area.href} className="py-3">
                   <a className="font-semibold hover:underline" href={area.href}>{area.title}</a>
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{zh ? '文章 · 本站发布' : 'Essay · Published here'} <time>{area.href === '/finance/' ? '2026-10-23' : '2026-10-04'}</time> · {zh ? '最近更新' : 'Updated'} <time>2026-10-28</time></p>
+                  {showDates && <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{zh ? '文章 · 本站发布' : 'Essay · Published here'} <time>{area.href === '/finance/' ? '2026-10-23' : '2026-10-04'}</time> · {zh ? '最近更新' : 'Updated'} <time>2026-10-28</time></p>}
                 </li>
               ))}
             </ul>
             <h3 className="mt-9 font-serif text-2xl font-semibold">{zh ? '知乎专栏文章' : 'Zhihu column'}</h3>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{zh ? '物理学习笔记与习题解答。下列日期记录本站何时收录和更新链接，原文发表与编辑时间请见知乎。' : 'Physics notes and worked problems in Chinese. Dates track the links on this site. See Zhihu for the original publication and revision dates.'}</p>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{zh ? '物理学习笔记与习题解答。' : 'Physics notes and worked problems in Chinese.'}</p>
             <ol className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-700 dark:border-slate-700">
               {zhihuArticles.map((article, index) => <li key={article.url}>
                 <a href={article.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 rounded-sm py-5 transition-colors hover:bg-amber-50/50 focus-visible:outline-2 focus-visible:outline-amber-600 dark:hover:bg-slate-800/50">
                   <span className="shrink-0 font-mono text-sm text-amber-700 dark:text-amber-300">{String(index + 1).padStart(2, '0')}</span>
                   <div className="min-w-0 flex-1">
                     <h4 className="text-lg font-semibold text-slate-800 group-hover:text-amber-700 dark:text-slate-100 dark:group-hover:text-amber-300">{locale === 'zh' ? article.zh : article.en}</h4>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{zh ? '本站收录' : 'Listed here'} <time>{article.listed}</time> · {zh ? '条目更新' : 'Listing updated'} <time>{article.updated}</time></p>
+                    {showDates && <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{zh ? '本站收录' : 'Listed here'} <time>{article.listed}</time> · {zh ? '条目更新' : 'Listing updated'} <time>{article.updated}</time></p>}
                   </div>
                   <span aria-hidden="true" className="text-xl text-amber-700 dark:text-amber-300">↗</span>
                 </a>
