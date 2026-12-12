@@ -44,83 +44,107 @@ interface HomePageClientProps {
   defaultLocale: string;
 }
 
-const zhihuArticles = [
+const zhihuSeries = [
   {
     "zh": "分析力学",
     "en": "Analytical Mechanics",
-    "url": "https://zhuanlan.zhihu.com/p/30058778439",
-    "listed": "2026-10-26",
-    "updated": "2026-10-26"
+    "parts": [
+      {
+        "zh": "全文",
+        "en": "Read",
+        "url": "https://zhuanlan.zhihu.com/p/30058778439",
+        "listed": "2026-10-26",
+        "updated": "2026-10-26"
+      }
+    ]
   },
   {
-    "zh": "热力学与统计物理（一）",
-    "en": "Thermodynamics and Statistical Physics I",
-    "url": "https://zhuanlan.zhihu.com/p/1889248183709840602",
-    "listed": "2026-10-26",
-    "updated": "2026-10-26"
+    "zh": "热力学与统计物理",
+    "en": "Thermodynamics and Statistical Physics",
+    "parts": [
+      {
+        "zh": "第一篇",
+        "en": "Part 1",
+        "url": "https://zhuanlan.zhihu.com/p/1889248183709840602",
+        "listed": "2026-10-26",
+        "updated": "2026-10-26"
+      },
+      {
+        "zh": "第二篇",
+        "en": "Part 2",
+        "url": "https://zhuanlan.zhihu.com/p/1896114717921109060",
+        "listed": "2026-10-26",
+        "updated": "2026-10-26"
+      },
+      {
+        "zh": "第三篇",
+        "en": "Part 3",
+        "url": "https://zhuanlan.zhihu.com/p/1904584067434915606",
+        "listed": "2026-10-26",
+        "updated": "2026-10-26"
+      },
+      {
+        "zh": "第四篇",
+        "en": "Part 4",
+        "url": "https://zhuanlan.zhihu.com/p/1907104145984455043",
+        "listed": "2026-10-26",
+        "updated": "2026-10-26"
+      },
+      {
+        "zh": "习题及解答",
+        "en": "Worked problems",
+        "url": "https://zhuanlan.zhihu.com/p/1916452006551352790",
+        "listed": "2026-10-26",
+        "updated": "2026-10-26"
+      }
+    ]
   },
   {
-    "zh": "热力学与统计物理（二）",
-    "en": "Thermodynamics and Statistical Physics II",
-    "url": "https://zhuanlan.zhihu.com/p/1896114717921109060",
-    "listed": "2026-10-26",
-    "updated": "2026-10-26"
+    "zh": "电动力学",
+    "en": "Electrodynamics",
+    "parts": [
+      {
+        "zh": "第一篇",
+        "en": "Part 1",
+        "url": "https://zhuanlan.zhihu.com/p/2098722128728159667",
+        "listed": "2026-10-29",
+        "updated": "2026-10-29"
+      },
+      {
+        "zh": "第二篇",
+        "en": "Part 2",
+        "url": "https://zhuanlan.zhihu.com/p/2099170063014277511",
+        "listed": "2026-10-29",
+        "updated": "2026-10-29"
+      }
+    ]
   },
   {
-    "zh": "热力学与统计物理（三）",
-    "en": "Thermodynamics and Statistical Physics III",
-    "url": "https://zhuanlan.zhihu.com/p/1904584067434915606",
-    "listed": "2026-10-26",
-    "updated": "2026-10-26"
-  },
-  {
-    "zh": "热力学与统计物理（四）",
-    "en": "Thermodynamics and Statistical Physics IV",
-    "url": "https://zhuanlan.zhihu.com/p/1907104145984455043",
-    "listed": "2026-10-26",
-    "updated": "2026-10-26"
-  },
-  {
-    "zh": "热力学与统计物理习题及解答",
-    "en": "Thermodynamics and Statistical Physics: Problems and Solutions",
-    "url": "https://zhuanlan.zhihu.com/p/1916452006551352790",
-    "listed": "2026-10-26",
-    "updated": "2026-10-26"
-  },
-  {
-    "zh": "电动力学（一）",
-    "en": "Electrodynamics I",
-    "url": "https://zhuanlan.zhihu.com/p/2098722128728159667",
-    "listed": "2026-10-29",
-    "updated": "2026-10-29"
-  },
-  {
-    "zh": "电动力学（二）",
-    "en": "Electrodynamics II",
-    "url": "https://zhuanlan.zhihu.com/p/2099170063014277511",
-    "listed": "2026-10-29",
-    "updated": "2026-10-29"
-  },
-  {
-    "zh": "量子力学（一）",
-    "en": "Quantum Mechanics I",
-    "url": "https://zhuanlan.zhihu.com/p/2100730043785918096",
-    "listed": "2026-11-20",
-    "updated": "2026-11-20"
-  },
-  {
-    "zh": "量子力学（二）",
-    "en": "Quantum Mechanics II",
-    "url": "https://zhuanlan.zhihu.com/p/2100870818431492450",
-    "listed": "2026-11-20",
-    "updated": "2026-11-20"
-  },
-  {
-    "zh": "量子力学（三）",
-    "en": "Quantum Mechanics III",
-    "url": "https://zhuanlan.zhihu.com/p/2101656028895093640",
-    "listed": "2026-11-20",
-    "updated": "2026-11-20"
+    "zh": "量子力学",
+    "en": "Quantum Mechanics",
+    "parts": [
+      {
+        "zh": "第一篇",
+        "en": "Part 1",
+        "url": "https://zhuanlan.zhihu.com/p/2100730043785918096",
+        "listed": "2026-11-20",
+        "updated": "2026-11-20"
+      },
+      {
+        "zh": "第二篇",
+        "en": "Part 2",
+        "url": "https://zhuanlan.zhihu.com/p/2100870818431492450",
+        "listed": "2026-11-20",
+        "updated": "2026-11-20"
+      },
+      {
+        "zh": "第三篇",
+        "en": "Part 3",
+        "url": "https://zhuanlan.zhihu.com/p/2101656028895093640",
+        "listed": "2026-11-20",
+        "updated": "2026-11-20"
+      }
+    ]
   }
 ];
 
@@ -229,41 +253,53 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
               <h3 className="font-serif text-2xl font-semibold">{zh ? '本站创作' : 'Original writing'}</h3>
               <a href={zh ? 'https://lufei-author.gkp4hw42yr.workers.dev/' : 'https://lufei-author.gkp4hw42yr.workers.dev/?lang=en'} className="text-sm underline">{zh ? '作者写作台' : 'Author desk'}</a>
             </div>
-            <Notebook zh={zh} showDates={showDates} />
-            <article className="mt-4 flex flex-col-reverse gap-5 rounded-xl border border-amber-700/25 bg-amber-50/40 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:bg-slate-800/50">
+            <article className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-amber-700/25 border-l-4 border-l-amber-600 bg-amber-50/40 p-4 sm:px-6 dark:bg-slate-800/50">
               <div>
                 <p className="text-sm text-amber-800 dark:text-amber-300">{zh ? '研究报告 · PDF · 15 页' : 'Research report · Chinese PDF · 15 pages'}</p>
                 <h4 className="mt-2 font-serif text-2xl font-semibold"><a href={report.path}>{report.title[lang]}</a></h4>
                 <p className="mt-2">{report.subtitle[lang]}</p>
                 {showDates && <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{zh ? '本站发布' : 'Published here'} <time>{report.published}</time> · {zh ? '最近更新' : 'Updated'} <time>{report.updated}</time></p>}
-                <div className="mt-5 flex flex-wrap gap-5 text-sm font-semibold text-amber-800 dark:text-amber-300">
+                <div className="mt-3 flex flex-wrap gap-5 text-sm font-semibold text-amber-800 dark:text-amber-300">
                   <a className="underline" href={report.path}>{zh ? '在线阅读' : 'Read online'} →</a>
                 </div>
               </div>
-              <Image src="/reports/futures-cover.webp" alt="" width={340} height={480} className="hidden w-24 -rotate-2 rounded-sm shadow-md sm:block" />
+              <Image src="/reports/futures-cover.webp" alt="" width={340} height={480} className="hidden w-20 shrink-0 rounded-sm shadow-md sm:block" />
             </article>
-            <ul className="mt-3 divide-y divide-slate-200 dark:divide-slate-700">
+            <h4 className="mt-6 mb-2 font-semibold text-slate-600 dark:text-slate-300">{zh ? '科普长文' : 'Science essays'}</h4>
+            <ul className="grid gap-x-6 sm:grid-cols-2">
               {text.areas.map(area => (
-                <li key={area.href} className="py-3">
-                  <a className="font-semibold hover:underline" href={area.href}>{area.title}</a>
+                <li key={area.href} className="border-t border-slate-200 dark:border-slate-700">
+                  <a className="flex min-h-11 items-center justify-between gap-3 py-2 font-medium hover:underline" href={area.href}>{area.title}<span aria-hidden="true" className="text-amber-700 dark:text-amber-300">→</span></a>
                   {showDates && <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{zh ? '文章 · 本站发布' : 'Essay · Published here'} <time>{area.href === '/finance/' ? '2026-10-23' : '2026-10-04'}</time> · {zh ? '最近更新' : 'Updated'} <time>2026-10-28</time></p>}
                 </li>
               ))}
             </ul>
+            <Notebook zh={zh} showDates={showDates} />
+
             <h3 className="mt-9 font-serif text-2xl font-semibold">{zh ? '知乎专栏文章' : 'Zhihu column'}</h3>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{zh ? '物理学习笔记与习题解答。' : 'Physics notes and worked problems in Chinese.'}</p>
-            <ol className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-700 dark:border-slate-700">
-              {zhihuArticles.map((article, index) => <li key={article.url}>
-                <a href={article.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 rounded-sm py-5 transition-colors hover:bg-amber-50/50 focus-visible:outline-2 focus-visible:outline-amber-600 dark:hover:bg-slate-800/50">
-                  <span className="shrink-0 font-mono text-sm text-amber-700 dark:text-amber-300">{String(index + 1).padStart(2, '0')}</span>
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-lg font-semibold text-slate-800 group-hover:text-amber-700 dark:text-slate-100 dark:group-hover:text-amber-300">{locale === 'zh' ? article.zh : article.en}</h4>
-                    {showDates && <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{zh ? '本站收录' : 'Listed here'} <time>{article.listed}</time> · {zh ? '条目更新' : 'Listing updated'} <time>{article.updated}</time></p>}
-                  </div>
-                  <span aria-hidden="true" className="text-xl text-amber-700 dark:text-amber-300">↗</span>
-                </a>
-              </li>)}
-            </ol>
+            <ul className="mt-4 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-700 dark:border-slate-700">
+              {zhihuSeries.map(series => (
+                <li key={series.en} className="grid items-baseline gap-x-4 gap-y-1 py-3 md:grid-cols-[minmax(8rem,1fr)_minmax(0,2fr)]">
+                  <h4 className="font-semibold">{series[lang]}</h4>
+                  <ul className="flex flex-wrap gap-x-2 gap-y-1">
+                    {series.parts.map(part => (
+                      <li key={part.url}>
+                        <a href={part.url} target="_blank" rel="noopener noreferrer"
+                          aria-label={series[lang] + ' · ' + part[lang]}
+                          className="inline-flex min-h-10 items-center gap-1 rounded-md px-2 text-sm font-medium text-amber-800 underline decoration-amber-600/40 underline-offset-4 hover:bg-amber-50 dark:text-amber-300 dark:hover:bg-slate-800">
+                          {part[lang]} <span aria-hidden="true">↗</span>
+                        </a>
+                        {showDates && <p className="mb-2 px-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
+                          {zh ? '本站收录' : 'Listed here'} <time>{part.listed}</time><br />
+                          {zh ? '条目更新' : 'Listing updated'} <time>{part.updated}</time>
+                        </p>}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <Guestbook />
