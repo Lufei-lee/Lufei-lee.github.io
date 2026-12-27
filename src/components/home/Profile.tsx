@@ -17,7 +17,7 @@ export default function Profile({ author, social, researchInterests }: ProfilePr
   const interestLinks = ['/cosmology/', '/dark-matter-dark-energy/', '/machine-learning/', '/finance/'];
 
   return (
-    <aside className="profile-card lg:sticky lg:top-6 lg:self-start">
+    <aside className="profile-card lg:self-start">
       <div className="profile-image">
         <Image
           src={author.avatar}
@@ -26,7 +26,7 @@ export default function Profile({ author, social, researchInterests }: ProfilePr
           width={640}
           height={640}
           className="h-full w-full object-cover object-center"
-          priority
+          fetchPriority="low"
         />
         <div className="profile-image-label">COSMOLOGY</div>
       </div>

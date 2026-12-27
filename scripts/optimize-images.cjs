@@ -20,6 +20,14 @@ const root = process.cwd();
   }
   manifest['/'+file]={width:meta.width,height:meta.height,variants};
  }
+ // Keep the original centre framing while preserving the full native height on phones.
+ for (const width of [480,772]) {
+  await sharp('public/carina-nebula.png').resize(width,width*3/2,{fit:'cover'}).webp({quality:86}).toFile('public/optimized/carina-portrait-'+width+'.webp');
+ }
+ const reportDir = 'public/reports/futures-momentum';
+ for (const file of (await fs.readdir(reportDir)).filter(name => /^page-\d+\.webp$/.test(name))) {
+  await sharp(path.join(reportDir,file)).resize(152).webp({quality:70}).toFile(path.join(reportDir,file.replace('page-', 'thumb-')));
+ }
  await fs.writeFile('src/lib/imageVariants.json',JSON.stringify(manifest,null,2)+'\n');
  await sharp('public/carina-nebula.png').resize(1200,630,{fit:'cover'}).jpeg({quality:85}).toFile('public/optimized/share.jpg');
 })();

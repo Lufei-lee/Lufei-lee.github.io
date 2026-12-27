@@ -13,6 +13,7 @@ import { plainLanguage } from './plain-language';
 import { explanations } from './explanations';
 import DarkSectorResearch from './DarkSectorResearch';
 import BaoResearch from './BaoResearch';
+import ArticleTools from './ArticleTools';
 import ArticleNavigation, { type ArticleSection } from './ArticleNavigation';
 
 function EquationCaption({ text }: { text: string }) {
@@ -35,13 +36,16 @@ export default function LongArticle({topic}:{topic:ArticleKey}) {
   const a=articles[topic]; const lang:0|1=zh?1:0;
   const sections=plainLanguage[topic];
   const contents: ArticleSection[] = sections.map((section, i) => ({ id: 'part-'+i, title: section[lang], number: String(i+1).padStart(2,'0') }));
+  if(topic==='cosmology') contents.splice(7, 0, {
+    id:'bao-research-title', title:zh?'我的 BAO 研究经历':'My BAO project', number:'07b'
+  });
   if(topic==='dark-sector') contents.push(
     {id:'pandax',title:zh?'交大 PandaX 实验':'PandaX at SJTU',number:'09'},
     {id:'my-dark-energy-research',title:zh?'我的暗能量研究':'My dark-energy research',number:'10'}
   );
   contents.push({id:'classics',title:zh?'经典文献':'Classic reading'});
   return <article id="article-top" className="academic-frame long-article">
-    <div className="article-tools"><Link href="/">{zh?'← 返回主页':'← Home'}</Link><button onClick={()=>window.print()}>{zh?'打印 / 保存 PDF':'Print / Save PDF'}</button></div>
+    <ArticleTools key={topic} zh={zh}/>
     <header className="essay-header"><h1>{a.title[lang]}</h1><p>{a.subtitle[lang]}</p></header>
     <SourcedFigure figure={figures[topic].hero} lang={lang} hero/>
     <div className="essay-layout">

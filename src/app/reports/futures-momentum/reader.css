@@ -1,0 +1,58 @@
+.report-article { max-width:1080px; padding:clamp(1rem,3vw,2.5rem); }
+.report-article h1 {
+  color:var(--primary); font:700 clamp(1.35rem,5.9vw,2.4rem)/1.35 var(--font-serif);
+  text-wrap:balance; margin:1rem 0 .4rem;
+}
+.report-meta { display:flex; flex-wrap:wrap; gap:.25rem 1rem; font-size:.83rem; color:var(--neutral-600); margin-top:.65rem; }
+.report-summary { margin:.8rem 0 1.1rem; }
+.report-summary summary { cursor:pointer; color:var(--accent-dark); font-weight:600; font-size:.93rem; width:fit-content; }
+.dark .report-summary summary { color:var(--accent); }
+.report-summary p { max-width:75ch; margin-top:.7rem; line-height:1.85; }
+.report-reader { background:var(--background); border:1px solid var(--neutral-300); border-radius:12px; overflow:hidden; }
+.reader-controls, .reader-controls>div, .reader-controls button { display:flex; align-items:center; }
+.reader-controls { justify-content:space-between; font-size:.875rem; padding:.4rem .6rem; gap:.25rem; border-bottom:1px solid var(--neutral-200); }
+.reader-controls button, .reader-controls select {
+  padding:0 .55rem; min-height:40px; min-width:40px; justify-content:center; gap:6px;
+  color:var(--primary); background:var(--background); cursor:pointer; border-radius:7px;
+}
+.reader-controls svg { width:18px; height:18px; }
+.reader-controls select, .reader-controls .zoom-level { font-variant-numeric:tabular-nums; font-weight:600; background:var(--neutral-100); }
+.reader-controls button:disabled { cursor:default; opacity:.35; }
+.reader-controls button:not(:disabled):hover, .reader-controls button[aria-expanded=true] { background:var(--neutral-100); color:var(--accent); }
+.reader-stage { position:relative; }
+.reader-viewport { position:relative; overflow:auto; height:clamp(280px,calc(100dvh - 175px),1300px); background:var(--neutral-100); }
+.reader-pages { overflow-anchor:none; display:grid; grid-template-columns:100%; gap:12px; margin:auto; }
+.reader-pages img { width:100%; height:auto; background:white; box-shadow:0 2px 5px #0002; }
+.reader-index { position:absolute; inset:0 auto 0 0; width:min(345px,100%); overflow:auto; overscroll-behavior:contain; z-index:2; padding:.6rem 1rem; background:var(--background); box-shadow:4px 0 15px #0002; }
+.reader-index button { cursor:pointer; font-size:.9rem; }
+.reader-index>button { display:flex; justify-content:space-between; align-items:center; gap:1rem; text-align:left; padding:.6rem .25rem; min-height:44px; width:100%; border-bottom:1px solid var(--neutral-200); }
+.reader-index button:hover, .reader-index span { color:var(--accent); }
+.reader-thumbs { margin-top:1rem; display:grid; grid-template-columns:repeat(3,1fr); gap:.7rem; }
+.reader-thumbs img { border:1px solid var(--neutral-300); }
+.reader-thumbs [aria-current] img { outline:2px solid var(--accent); }
+.report-reader.is-full { position:fixed; inset:0; z-index:100; width:100%; height:100dvh; display:flex; flex-direction:column; border:0; border-radius:0; padding-top:env(safe-area-inset-top); }
+.report-reader.is-full .reader-stage { flex:1; min-height:0; }
+.report-reader.is-full .reader-viewport { height:100%; }
+body:has(.report-reader.is-full) { overflow:hidden; }
+@media(max-width:800px) {
+  .reader-controls { flex-direction:column; padding:.25rem; }
+  .reader-controls>div { width:100%; justify-content:space-between; }
+  .reader-controls button, .reader-controls select { padding:0 .3rem; font-size:.83rem; }
+  .reader-controls .zoom-level { min-width:64px; }
+  .report-reader { margin-inline:-.6rem; }
+  .report-reader.is-full { margin:0; }
+  .reader-viewport { height:clamp(240px,calc(100dvh - 190px),940px); }
+}
+@media(max-width:450px) {
+  .reader-controls button:has(span) { flex-direction:column; font-size:.7rem; gap:0; }
+  .reader-controls button:has(span) span { max-width:82px; line-height:1.1; }
+}
+@media(max-width:355px) {
+  .reader-controls button span { display:none; }
+}
+@media(max-height:520px) and (min-width:525px) {
+  .reader-controls { flex-direction:row; }
+  .reader-controls>div { width:auto; }
+  .reader-controls button span { display:none; }
+  .reader-viewport { height:calc(100dvh - 145px); }
+}

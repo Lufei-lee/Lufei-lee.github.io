@@ -9,15 +9,19 @@ export default function CosmicCover() {
 
   return (
     <section className="cosmic-cover" aria-labelledby="cosmic-cover-title">
-      <Image
-        className="cosmic-cover-image"
-        src="/carina-nebula.png"
-        alt="船底座星云：金色的星际云气与蓝色星空"
-        fill
-        sizes="100vw"
-        loading="eager"
-        fetchPriority="high"
-      />
+      <picture>
+        <source media="(max-aspect-ratio: 2/3)" sizes="100vw"
+          srcSet="/optimized/carina-portrait-480.webp 480w, /optimized/carina-portrait-772.webp 772w" />
+        <Image
+          className="cosmic-cover-image"
+          src="/carina-nebula.png"
+          alt="船底座星云：金色的星际云气与蓝色星空"
+          fill
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
+        />
+      </picture>
       <div className="cosmic-cover-shade" aria-hidden="true" />
       <div className="cosmic-cover-copy">
         <h2 id="cosmic-cover-title" lang="en" aria-label="Our journey is the sea of stars"><span aria-hidden="true">𝒪𝓊𝓇 𝒿ℴ𝓊𝓇𝓃ℯ𝓎 𝒾𝓈</span>{' '}<span aria-hidden="true">𝓉𝒽ℯ 𝓈ℯ𝒶 ℴ𝒻 𝓈𝓉𝒶𝓇𝓈</span></h2>

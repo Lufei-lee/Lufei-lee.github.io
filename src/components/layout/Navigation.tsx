@@ -34,7 +34,7 @@ export default function Navigation({ items, siteTitle, i18n, itemsByLocale, site
   const fullTitle = siteTitleByLocale?.[resolvedLocale] || siteTitleByLocale?.[i18n.defaultLocale] || siteTitle;
   const shortTitle = fullTitle.split('·')[0].trim();
   const section = useActiveSection(effectiveItems.map(item => item.target), pathname === '/');
-  const active = pathname === '/' ? section : ['/cosmology', '/dark-matter-dark-energy', '/machine-learning', '/finance', '/large-scale-structure'].includes(pathname.replace(/\/$/, '')) ? 'research' : '';
+  const active = pathname === '/' ? section : ['/cosmology', '/dark-matter-dark-energy', '/machine-learning', '/finance', '/large-scale-structure'].includes(pathname.replace(/\/$/, '')) ? 'research' : pathname.startsWith('/reports/') ? 'articles' : '';
 
   return (
     <header id="home-content" className="site-frame site-frame-nav">

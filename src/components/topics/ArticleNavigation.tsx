@@ -11,6 +11,17 @@ export default function ArticleNavigation({ sections, zh }: { sections: ArticleS
   const [open, setOpen] = useState(false);
   const [desktopOpen, setDesktopOpen] = useState(true);
   const toggle = useRef<HTMLButtonElement>(null);
+  const [copied, setCopied] = useState('');
+  const copyCurrent = current && <button className="copy-section" onClick={async () => {
+    const url = location.origin + location.pathname + '#' + current.id;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(current.id);
+      window.setTimeout(() => setCopied(''), 1800);
+    } catch { window.prompt(zh ? '复制本节链接' : 'Copy section link', url); }
+  }}>
+    {copied === current.id ? (zh ? '已复制' : 'Copied') : (zh ? '复制本节链接' : 'Copy section link')}
+  </button>;
   const links = (mobile = false) => sections.map(section => (
     <a key={section.id} href={`#${section.id}`} aria-current={active === section.id ? 'location' : undefined}
       onClick={mobile ? () => { setOpen(false); toggle.current?.focus(); } : undefined}>
@@ -25,12 +36,14 @@ export default function ArticleNavigation({ sections, zh }: { sections: ArticleS
       </button>
       <small>{zh ? '当前：' : 'Reading: '}{current?.title || (zh ? '导读' : 'Introduction')}</small>
       <div id="article-desktop-contents" className="essay-toc-links" hidden={!desktopOpen}>{links()}</div>
+      {copyCurrent}
       <a className="essay-back-top" href="#article-top">{zh ? '↑ 返回顶部' : '↑ Back to top'}</a>
     </nav>
     <div className="article-mobile-tools" onKeyDown={event => {
       if (event.key === 'Escape') { setOpen(false); toggle.current?.focus(); }
     }}>
       <nav id="article-mobile-contents" className="article-mobile-contents" hidden={!open} aria-label={zh ? '章节目录' : 'Chapter contents'}>
+        {copyCurrent}
         {links(true)}
       </nav>
       <div className="article-mobile-bar">
