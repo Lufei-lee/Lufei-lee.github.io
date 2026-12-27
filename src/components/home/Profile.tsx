@@ -28,29 +28,28 @@ export default function Profile({ author, social, researchInterests }: ProfilePr
           className="h-full w-full object-cover object-center"
           fetchPriority="low"
         />
-        <div className="profile-image-label">COSMOLOGY</div>
       </div>
 
-      <div className="profile-summary mt-7 text-center">
+      <div className="profile-summary mt-4">
         <h2 className="font-serif text-4xl font-bold tracking-tight text-slate-900 dark:text-white">{author.name}</h2>
-        <p className="mt-3 text-lg font-medium text-amber-600 dark:text-amber-300">{author.title}</p>
+        <p className="mt-1 text-base font-medium text-amber-800 dark:text-amber-300">{author.title}</p>
         <p className="mt-1 text-slate-500 dark:text-slate-400">{author.institution}</p>
       </div>
 
-      <div className="profile-social mt-6 flex justify-center gap-3">
+      <div className="profile-social mt-4 flex gap-3">
         {social.github && (
           <a className="profile-icon" href={social.github as string} target="_blank" rel="noreferrer" aria-label="GitHub">
             <Github className="h-5 w-5" />
           </a>
         )}
-        <a className="profile-icon" href="#research" aria-label={locale === 'zh' ? '研究兴趣' : 'Research interests'}>
+        <a className="profile-icon" href="#research" aria-label={locale === 'zh' ? '个人研究' : 'Research projects'}>
           <Orbit className="h-5 w-5" />
         </a>
       </div>
 
       {researchInterests && researchInterests.length > 0 && (
         <div className="interest-panel mt-7 hidden lg:block">
-          <h3>{locale === 'zh' ? '研究与探索' : 'Research & Exploration'}</h3>
+          <h3>{locale === 'zh' ? '研究兴趣' : 'Research interests'}</h3>
           <ul>{researchInterests.map((interest, index) => <li key={interest}><a href={interestLinks[index] || '#research'}>{interest}</a></li>)}</ul>
         </div>
       )}

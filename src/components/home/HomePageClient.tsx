@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { futuresReport as report } from '@/lib/futuresReport';
-import Notebook from '@/components/home/Notebook';
+import Writing, { initialFilter } from './Writing';
+import './home.css';
 import Profile from '@/components/home/Profile';
 import Guestbook from '@/components/home/Guestbook';
 import FriendLinks from '@/components/home/FriendLinks';
@@ -44,269 +45,123 @@ interface HomePageClientProps {
   defaultLocale: string;
 }
 
-const zhihuSeries = [
-  {
-    "zh": "分析力学",
-    "en": "Analytical Mechanics",
-    "parts": [
-      {
-        "zh": "全文",
-        "en": "Read",
-        "url": "https://zhuanlan.zhihu.com/p/30058778439",
-        "listed": "2026-10-26",
-        "updated": "2026-10-26"
-      }
-    ]
-  },
-  {
-    "zh": "热力学与统计物理",
-    "en": "Thermodynamics and Statistical Physics",
-    "parts": [
-      {
-        "zh": "第一篇",
-        "en": "Part 1",
-        "url": "https://zhuanlan.zhihu.com/p/1889248183709840602",
-        "listed": "2026-10-26",
-        "updated": "2026-10-26"
-      },
-      {
-        "zh": "第二篇",
-        "en": "Part 2",
-        "url": "https://zhuanlan.zhihu.com/p/1896114717921109060",
-        "listed": "2026-10-26",
-        "updated": "2026-10-26"
-      },
-      {
-        "zh": "第三篇",
-        "en": "Part 3",
-        "url": "https://zhuanlan.zhihu.com/p/1904584067434915606",
-        "listed": "2026-10-26",
-        "updated": "2026-10-26"
-      },
-      {
-        "zh": "第四篇",
-        "en": "Part 4",
-        "url": "https://zhuanlan.zhihu.com/p/1907104145984455043",
-        "listed": "2026-10-26",
-        "updated": "2026-10-26"
-      },
-      {
-        "zh": "习题及解答",
-        "en": "Worked problems",
-        "url": "https://zhuanlan.zhihu.com/p/1916452006551352790",
-        "listed": "2026-10-26",
-        "updated": "2026-10-26"
-      }
-    ]
-  },
-  {
-    "zh": "电动力学",
-    "en": "Electrodynamics",
-    "parts": [
-      {
-        "zh": "第一篇",
-        "en": "Part 1",
-        "url": "https://zhuanlan.zhihu.com/p/2098722128728159667",
-        "listed": "2026-10-29",
-        "updated": "2026-10-29"
-      },
-      {
-        "zh": "第二篇",
-        "en": "Part 2",
-        "url": "https://zhuanlan.zhihu.com/p/2099170063014277511",
-        "listed": "2026-10-29",
-        "updated": "2026-10-29"
-      }
-    ]
-  },
-  {
-    "zh": "量子力学",
-    "en": "Quantum Mechanics",
-    "parts": [
-      {
-        "zh": "第一篇",
-        "en": "Part 1",
-        "url": "https://zhuanlan.zhihu.com/p/2100730043785918096",
-        "listed": "2026-11-20",
-        "updated": "2026-11-20"
-      },
-      {
-        "zh": "第二篇",
-        "en": "Part 2",
-        "url": "https://zhuanlan.zhihu.com/p/2100870818431492450",
-        "listed": "2026-11-20",
-        "updated": "2026-11-20"
-      },
-      {
-        "zh": "第三篇",
-        "en": "Part 3",
-        "url": "https://zhuanlan.zhihu.com/p/2101656028895093640",
-        "listed": "2026-11-20",
-        "updated": "2026-11-20"
-      }
-    ]
-  }
+const darkResearch = '/dark-matter-dark-energy/#my-dark-energy-research';
+const baoResearch = '/cosmology/#bao-research-title';
+
+// Only editorial milestones belong here. Keep the newest three visible by default.
+const news = [
+  { month: report.published.slice(0, 7), href: report.path,
+    zh: '发布研究报告《中国期货跨资产时间序列动量》', en: 'New report: Time-Series Momentum Across Chinese Futures Markets' },
+  { month: '2026-11', href: '#series-quantum',
+    zh: '本站收录《量子力学》系列三篇文章', en: 'Added three quantum mechanics articles from Zhihu' },
+  { month: '2026-10', href: darkResearch,
+    zh: '在《暗物质与暗能量》中补充我的研究介绍', en: 'Added my research to the essay on dark matter and dark energy' },
+  { month: '2026-10', href: '#series-electrodynamics',
+    zh: '本站收录《电动力学》系列两篇文章', en: 'Added two electrodynamics articles from Zhihu' },
 ];
 
-const sortedZhihuSeries = zhihuSeries.map(series => ({
-  ...series,
-  parts: [...series.parts].sort((a, b) => b.listed.localeCompare(a.listed)),
-})).sort((a, b) => b.parts[0].listed.localeCompare(a.parts[0].listed));
-
-const copy = {
-  zh: {
-    about: '关于',
-    intro: [
-      '你好，我是 Lufei。我的兴趣涵盖宇宙学与大尺度结构、暗物质与暗能量、机器学习，以及金融市场与数字资产。我喜欢用模型、数据和可检验的证据理解复杂系统。',
-      '这个主页用于整理我的研究兴趣、学术经历与公开笔记。随着内容完善，我会在这里补充论文、报告和其他可以公开的材料。',
-    ],
-    interests: '研究与探索',
-    interestLead: '从宇宙的大尺度结构、暗物质与暗能量，到机器学习与金融市场、数字资产——在不同尺度的复杂系统中，从数据中发现结构，以模型理解规律。',
-    areas: [
-      { title: '宇宙学与大尺度结构', description: '从热大爆炸、宇宙膨胀到引力塑造的宇宙网。', href: '/cosmology/', published: '2026-10-04', image: '/topics/wmap-timeline.jpg' },
-      { title: '暗物质与暗能量', description: '理解不可见质量、结构形成与宇宙加速膨胀。', href: '/dark-matter-dark-energy/', published: '2026-10-04', image: '/topics/dark-matter-dark-energy.webp' },
-      { title: '机器学习', description: '理解神经网络、梯度优化、泛化与科学验证。', href: '/machine-learning/', published: '2026-10-04', image: '/topics/neural-network.svg' },
-      { title: '金融市场与数字资产', description: '探索股票、组合风险、市场效率与加密网络。', href: '/finance/', published: '2026-10-23', image: '/topics/efficient-frontier.jpg' },
-    ],
-    profile: '教育经历',
-    education: [['2022–2027', '上海交通大学', '本科生'], ['2027–', '上海交通大学', '博士生 · 即将开始']],
+const projects = [
+  {
+    href: darkResearch,
+    label: { zh: '宇宙学　/　机器学习', en: 'Cosmology · Machine learning' },
+    title: { zh: '让更多暗能量模型算得更快', en: 'Faster predictions for a wider range of dark energy models' },
+    body: {
+      zh: '已有的宇宙学插值器只能处理一部分暗能量模型。我尝试用机器学习加快等效参数的求解，让更多模型也能用上这些插值器。',
+      en: 'Cosmological emulators cover a limited range of dark energy models. I use machine learning to find equivalent parameters faster, extending the reach of existing emulators.',
+    },
+    link: { zh: '阅读研究介绍', en: 'Read about the research' },
+    image: '/topics/dark-energy-equivalent-models.png',
   },
-  en: {
-    about: 'About',
-    intro: [
-      'Hello, I am Lufei. My interests span cosmology and large-scale structure, dark matter and dark energy, machine learning, and financial markets and digital assets. I enjoy understanding complex systems through models, data, and testable evidence.',
-      'This website collects my research interests, academic background, and public notes. Papers, talks, and other materials will be added as they are ready to share.',
-    ],
-    interests: 'Research & Exploration',
-    interestLead: 'From large-scale cosmic structure, dark matter and dark energy to machine learning, financial markets and digital assets—finding structure in data and understanding patterns through models across complex systems at different scales.',
-    areas: [
-      { title: 'Cosmology & Large-scale Structure', description: 'From the hot Big Bang and expansion to the gravitational cosmic web.', href: '/cosmology/', published: '2026-10-04', image: '/topics/wmap-timeline.jpg' },
-      { title: 'Dark Matter & Dark Energy', description: 'Invisible mass, structure formation, and the accelerated expansion of the Universe.', href: '/dark-matter-dark-energy/', published: '2026-10-04', image: '/topics/dark-matter-dark-energy.webp' },
-      { title: 'Machine Learning', description: 'Neural networks, gradient optimization, generalization, and scientific validation.', href: '/machine-learning/', published: '2026-10-04', image: '/topics/neural-network.svg' },
-      { title: 'Financial Markets & Digital Assets', description: 'Stocks, portfolio risk, market efficiency, and crypto networks.', href: '/finance/', published: '2026-10-23', image: '/topics/efficient-frontier.jpg' },
-    ],
-    profile: 'Education',
-    education: [['2022–2027', 'Shanghai Jiao Tong University', 'Undergraduate student'], ['2027–', 'Shanghai Jiao Tong University', 'PhD student · Upcoming']],
+  {
+    href: baoResearch,
+    label: { zh: '本科生研究计划　/　2024–2025', en: 'Undergraduate research · 2024–2025' },
+    title: { zh: '能找到单个 BAO 外壳吗？', en: 'Can we identify an individual BAO shell?' },
+    body: {
+      zh: '我参与了重子声波振荡（BAO）的局部搜寻，比较两组模拟数据，检验单个天体周围的壳状结构能否被稳定识别。',
+      en: 'I compared two sets of simulations to test whether we could reliably detect a shell from baryon acoustic oscillations (BAO) around a single object.',
+    },
+    link: { zh: '查看研究经历', en: 'Explore the project' },
   },
-};
+  {
+    href: report.path,
+    label: { zh: '量化金融　/　研究报告', en: 'Quantitative finance · Research report' },
+    title: report.title,
+    body: {
+      zh: '扣除交易成本后，跟随价格趋势能否改善跨资产配置？我用九个期货品种，对比了不同的动量信号、风险目标和调仓方式。',
+      en: 'Can trend following improve asset allocation after trading costs? I compared momentum signals, risk targets and rebalancing rules across nine Chinese futures markets.',
+    },
+    link: { zh: '在线阅读 · 15 页', en: 'Read in Chinese · 15 pages' },
+  },
+];
 
 export default function HomePageClient({ dataByLocale, defaultLocale }: HomePageClientProps) {
-  const [showDates, setShowDates] = useState(false);
-  const locale = useLocaleStore((state) => state.locale);
-  const fallback = dataByLocale[defaultLocale] || Object.values(dataByLocale)[0];
-  const data = dataByLocale[locale] || fallback;
-  const text = locale === 'zh' ? copy.zh : copy.en;
-
+  const locale = useLocaleStore(state => state.locale);
+  const [allNews, setAllNews] = useState(false);
+  const [filter, setFilter] = useState(initialFilter);
+  const data = dataByLocale[locale] || dataByLocale[defaultLocale] || Object.values(dataByLocale)[0];
   const lang = locale === 'zh' ? 'zh' : 'en';
   const zh = lang === 'zh';
-
   if (!data) return null;
 
   return (
-    <div className="academic-frame">
-      <div className="grid gap-12 px-6 py-10 md:px-10 lg:grid-cols-[290px_minmax(0,1fr)] lg:gap-16 lg:px-12 lg:py-14">
+    <div className="academic-frame home-frame">
+      <div className="home-layout">
         <Profile author={data.author} social={data.social} features={data.features} researchInterests={data.researchInterests} />
-
-        <div className="min-w-0 space-y-12">
-          <section id="about" className="scroll-mt-28">
-            <h1 className="section-title">{text.about}</h1>
-            <div className="mt-6 space-y-5 text-[1.05rem] leading-8 text-slate-600 dark:text-slate-300">
-              {text.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <div className="home-main">
+          <section id="about">
+            <h1 className="section-title">{zh ? '关于我' : 'About me'}</h1>
+            <p className="home-intro">{zh ? <>你好，我是 <strong>Lufei</strong>，上海交通大学本科生，研究方向是宇宙学。我关心宇宙中的大尺度结构如何形成，也在探索如何用机器学习加快暗能量模型的计算。最近，我还在研究期货市场中的趋势与风险。</>
+              : <>Hi, I’m <strong>Lufei</strong>, an undergraduate at Shanghai Jiao Tong University studying cosmology. I’m interested in how large-scale structure forms in the Universe and how machine learning can speed up calculations for dark energy models. I also study trends and risk in futures markets.</>}</p>
+            <div className="home-news">
+              <div className="home-row">
+                <h2>{zh ? '近期动态' : 'Recent updates'}</h2>
+                {news.length > 3 && <button aria-expanded={allNews} aria-controls="news-list" onClick={() => setAllNews(!allNews)}>
+                  {allNews ? (zh ? '收起动态' : 'Show less') : (zh ? '查看全部动态' : 'All updates')} {allNews ? '−' : '+'}
+                </button>}
+              </div>
+              <ul id="news-list">
+                {news.slice(0, allNews ? news.length : 3).map(item => (
+                  <li key={item.href}>
+                    <a href={item.href} onClick={() => { if (item.href.startsWith('#series-')) setFilter(initialFilter); }}>
+                      <time dateTime={item.month}>{item.month.replace('-', '.')}</time>
+                      <span>{item[lang]}</span><span aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
 
-          <section id="research" className="scroll-mt-28">
-            <div className="mb-6">
-              <h2 className="section-title">{text.interests}</h2>
-              <p className="mt-2 text-slate-500 dark:text-slate-400">{text.interestLead}</p>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {text.areas.map((area, index) => (
-                <a key={area.title} href={area.href} className="research-card group">
-                  <div className="research-card-media"><Image src={area.image} alt="" width={800} height={450} sizes="(max-width: 640px) 100vw, 430px" className={area.href === '/dark-matter-dark-energy/' ? 'research-card-image-cover' : undefined} /></div>
-                  <span className="orbit-index">0{index + 1}</span>
-                  <div className="research-card-body">
-                    <h3>{area.title}</h3>
-                    <p>{area.description}</p>
-                    <span className="research-card-link">{locale === 'zh' ? '阅读长文 · 图解 / 公式 / 经典文献 →' : 'Read the essay · diagrams / equations / classics →'}</span>
-                  </div>
-                </a>
+          <section id="research">
+            <h2 className="section-title home-rule">{zh ? '个人研究' : 'Research projects'}</h2>
+            {projects.map(project => (
+              <a className="home-project" key={project.href} href={project.href}>
+                <div>
+                  <span className="home-label">{project.label[lang]}</span>
+                  <h3>{project.title[lang]}</h3>
+                  <p>{project.body[lang]}</p>
+                  {project.image && <span className="home-link">{project.link[lang]} →</span>}
+                </div>
+                {project.image
+                  ? <Image src={project.image} width={1132} height={934} sizes="206px" alt={zh ? '暗能量模型参数空间' : 'Dark energy parameter space'} />
+                  : <span className="home-link">{project.link[lang]} →</span>}
+              </a>
+            ))}
+          </section>
+
+          <section id="cv">
+            <h2 className="section-title home-rule">{zh ? '教育经历' : 'Education'}</h2>
+            <ol className="home-education">
+              {['2022–2027', '2027–'].map((dates, i) => (
+                <li key={dates}>
+                  <span>{dates}</span><strong>{data.author.institution}</strong>
+                  <span>{i === 0 ? (zh ? '本科生' : 'Undergraduate student') : (zh ? '博士生 · 即将开始' : 'PhD student · Upcoming')}</span>
+                </li>
               ))}
-            </div>
-          </section>
-
-          <section id="cv" className="scroll-mt-28">
-            <h2 className="section-title">{text.profile}</h2>
-            <ol className="mt-6 space-y-6 border-l border-slate-300 pl-6 dark:border-slate-600" aria-label={locale === 'zh' ? '教育经历' : 'Education'}>
-              {text.education.map(([years, institution, role]) => <li key={years}>
-                <p className="text-sm font-medium text-amber-700 dark:text-amber-300">{years}</p>
-                <h3 className="mt-1 text-lg font-semibold text-slate-900 dark:text-white">{institution}</h3>
-                <p className="mt-1 text-slate-600 dark:text-slate-300">{role}</p>
-              </li>)}
             </ol>
           </section>
 
-          <section id="articles" className="scroll-mt-28">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              <h2 className="section-title">{zh ? '文章' : 'Articles'}</h2>
-              <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-                <input type="checkbox" checked={showDates} onChange={event => setShowDates(event.target.checked)} className="size-4 accent-amber-700" />
-                {zh ? '显示日期' : 'Show dates'}
-              </label>
-            </div>
-            <div className="mt-7 flex flex-wrap items-baseline justify-between gap-3">
-              <h3 className="font-serif text-2xl font-semibold sm:text-3xl">{zh ? '本站创作' : 'Original writing'}</h3>
-              <a href={zh ? 'https://lufei-author.gkp4hw42yr.workers.dev/' : 'https://lufei-author.gkp4hw42yr.workers.dev/?lang=en'} className="text-sm underline">{zh ? '作者写作台' : 'Author desk'}</a>
-            </div>
-            <article className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-amber-700/25 border-l-4 border-l-amber-600 bg-amber-50/40 p-4 sm:px-6 dark:bg-slate-800/50">
-              <div>
-                <p className="text-sm text-amber-800 dark:text-amber-300">{zh ? '研究报告 · PDF · 15 页' : 'Research report · Chinese PDF · 15 pages'}</p>
-                <h4 className="mt-2 font-serif text-xl font-semibold sm:text-2xl"><a href={report.path}>{report.title[lang]}</a></h4>
-                <p className="mt-2">{report.subtitle[lang]}</p>
-                {showDates && <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{zh ? '本站发布' : 'Published here'} <time>{report.published}</time> · {zh ? '最近更新' : 'Updated'} <time>{report.updated}</time></p>}
-                <div className="mt-3 flex flex-wrap gap-5 text-sm font-semibold text-amber-800 dark:text-amber-300">
-                  <a className="underline" href={report.path}>{zh ? '在线阅读' : 'Read online'} →</a>
-                </div>
-              </div>
-              <Image src="/reports/futures-cover.webp" alt="" width={340} height={480} className="hidden w-20 shrink-0 rounded-sm shadow-md sm:block" />
-            </article>
-            <h4 className="mt-6 mb-2 font-serif text-xl font-semibold">{zh ? '科普长文' : 'Science essays'}</h4>
-            <ul className="grid gap-x-6 sm:grid-cols-2">
-              {[...text.areas].sort((a, b) => b.published.localeCompare(a.published)).map(area => (
-                <li key={area.href} className="border-t border-slate-200 dark:border-slate-700">
-                  <a className="flex min-h-11 items-center justify-between gap-3 py-2 font-medium hover:underline" href={area.href}>{area.title}<span aria-hidden="true" className="text-amber-700 dark:text-amber-300">→</span></a>
-                  {showDates && <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{zh ? '文章 · 本站发布' : 'Essay · Published here'} <time>{area.published}</time> · {zh ? '最近更新' : 'Updated'} <time>2026-10-28</time></p>}
-                </li>
-              ))}
-            </ul>
-            <Notebook zh={zh} showDates={showDates} />
-
-            <h3 className="mt-9 font-serif text-2xl font-semibold sm:text-3xl">{zh ? '知乎专栏文章' : 'Zhihu column'}</h3>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{zh ? '按本站收录日期由新到旧排列，同日收录的文章按篇序阅读。' : 'Newest listings first. Parts listed on the same day follow their reading order.'}</p>
-            <ul className="mt-4 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-700 dark:border-slate-700">
-              {sortedZhihuSeries.map(series => (
-                <li key={series.en} className="grid items-baseline gap-x-4 gap-y-1 py-3 md:grid-cols-[minmax(8rem,1fr)_minmax(0,2fr)]">
-                  <h4 className="font-serif text-xl font-semibold">{series[lang]}</h4>
-                  <ul className="flex flex-wrap gap-x-2 gap-y-1">
-                    {series.parts.map(part => (
-                      <li key={part.url}>
-                        <a href={part.url} target="_blank" rel="noopener noreferrer"
-                          aria-label={series[lang] + ' · ' + part[lang]}
-                          className="inline-flex min-h-10 items-center gap-1 rounded-md px-2 text-sm font-medium text-amber-800 underline decoration-amber-600/40 underline-offset-4 hover:bg-amber-50 dark:text-amber-300 dark:hover:bg-slate-800">
-                          {part[lang]} <span aria-hidden="true">↗</span>
-                        </a>
-                        {showDates && <p className="mb-2 px-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
-                          {zh ? '本站收录' : 'Listed here'} <time>{part.listed}</time><br />
-                          {zh ? '条目更新' : 'Listing updated'} <time>{part.updated}</time>
-                        </p>}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </section>
-
+          <Writing lang={lang} filter={filter} setFilter={setFilter} />
           <Guestbook />
           <FriendLinks />
         </div>

@@ -34,13 +34,14 @@ export default function Navigation({ items, siteTitle, i18n, itemsByLocale, site
   const fullTitle = siteTitleByLocale?.[resolvedLocale] || siteTitleByLocale?.[i18n.defaultLocale] || siteTitle;
   const shortTitle = fullTitle.split('·')[0].trim();
   const section = useActiveSection(effectiveItems.map(item => item.target), pathname === '/');
-  const active = pathname === '/' ? section : ['/cosmology', '/dark-matter-dark-energy', '/machine-learning', '/finance', '/large-scale-structure'].includes(pathname.replace(/\/$/, '')) ? 'research' : pathname.startsWith('/reports/') ? 'articles' : '';
+  const isArticle = ['/cosmology', '/dark-matter-dark-energy', '/machine-learning', '/finance', '/large-scale-structure'].includes(pathname.replace(/\/$/, '')) || pathname.startsWith('/reports/');
+  const active = pathname === '/' ? section : isArticle ? 'articles' : '';
 
   return (
     <header id="home-content" className="site-frame site-frame-nav">
       <div className="flex h-20 items-center justify-between px-6 md:px-10 lg:px-12">
         <Link href="/#about" className="font-serif text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-          {shortTitle}
+          {shortTitle}<span aria-hidden="true" className="text-accent">.</span>
         </Link>
 
         <nav className="hidden items-center gap-2 lg:flex" aria-label={zh ? '主导航' : 'Primary navigation'}>

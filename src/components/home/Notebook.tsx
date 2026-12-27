@@ -1,4 +1,7 @@
+import { useEffect } from 'react';
 import entries from '../../../public/writing/entries.json';
+import ContentDates from './ContentDates';
+import type { Lang } from './writingCatalog';
 
 interface Entry {
   id: string;
@@ -8,21 +11,33 @@ interface Entry {
   updated: string;
 }
 
-export default function Notebook({ zh, showDates }: { zh: boolean; showDates: boolean }) {
-  const posts = [...(entries as Entry[])].sort((a, b) => b.published.localeCompare(a.published));
-  if (!posts.length) return null;
-  return <section className="mt-6">
-    <h4 className="mb-2 font-serif text-xl font-semibold">{zh ? '随笔' : 'Notebook'}</h4>
+export const notes = [...(entries as Entry[])].sort((a,b) => b.published.localeCompare(a.published));
+
+export default function Notebook({ lang, showDates, posts }: { lang: Lang; showDates: boolean; posts: Entry[] }) {
+  useEffect(() => {
+    function openNote() {
+      if (!location.hash.startsWith('#note-')) return;
+      const note = document.getElementById(location.hash.slice(1));
+      if (note instanceof HTMLDetailsElement) {
+        note.open = true;
+        note.scrollIntoView();
+      }
+    }
+    openNote();
+    window.addEventListener('hashchange', openNote);
+    return () => window.removeEventListener('hashchange', openNote);
+  }, []);
+  return <section className="writing-notes">
+    <h4>{lang === 'zh' ? '随笔' : 'Notebook'}</h4>
     {posts.map(post => (
-    <details key={post.id} id={'note-' + post.id} className="border-t border-slate-200 dark:border-slate-700">
-      <summary className="min-h-11 cursor-pointer py-2.5">
-        <span className="text-base font-medium">{post.title}</span>
-        {showDates && <span className="mt-1 block text-sm text-slate-600 dark:text-slate-300">
-          {zh ? '随笔 · 发布' : 'Note · Published'} <time>{post.published}</time> · {zh ? '最近更新' : 'Updated'} <time>{post.updated}</time>
-        </span>}
-      </summary>
-      <div className="mb-4 whitespace-pre-wrap break-words leading-8">{post.body}</div>
-    </details>
+      <details key={post.id} id={'note-' + post.id} className="border-t border-neutral-200">
+        <summary className="min-h-11 cursor-pointer py-2.5">
+          <span className="text-base font-medium">{post.title}</span>
+          {showDates && <ContentDates lang={lang} start={post.published} updated={post.updated} />}
+        </summary>
+        <div className="whitespace-pre-wrap break-words leading-8">{post.body}</div>
+        <a className="home-link mb-4" href={'#note-' + post.id}>{lang === 'zh' ? '随笔链接' : 'Link to this note'} ↗</a>
+      </details>
     ))}
   </section>;
 }

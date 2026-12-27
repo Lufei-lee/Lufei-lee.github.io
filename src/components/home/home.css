@@ -1,0 +1,130 @@
+.home-frame {
+  --ink: #192841;
+  --muted: #45596f;
+  --rule: #dfe6ed;
+  --copper: #a0541b;
+  --paper: #fbf4e9;
+  --soft: #f6f8fa;
+}
+.dark .home-frame {
+  --ink: #eef1f4;
+  --muted: #b3c4d5;
+  --rule: #364354;
+  --copper: #edb071;
+  --paper: #312924;
+  --soft: #152438;
+}
+.home-layout { max-width:1260px; margin:auto; padding:40px; display:grid; grid-template-columns:235px minmax(0,1fr); gap:clamp(40px,5.8vw,74px); }
+.home-main { min-width:0; }
+.home-main>section, .writing-series, .writing-notes details { scroll-margin-top:110px; }
+.home-main>section+section { margin-top:42px; }
+.home-main .section-title { font:700 31px/1.4 var(--font-serif); letter-spacing:.015em; color:var(--ink); }
+.home-main :is(#about,#research,#cv,#articles) { color:var(--ink); line-height:1.75; }
+.home-row, .writing-tools { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+.home-rule { padding-bottom:11px; border-bottom:1px solid var(--rule); }
+.home-intro { font-size:17px; color:var(--muted); margin-top:12px; line-height:1.9; text-wrap:pretty; }
+.home-intro strong { color:var(--ink); font-weight:600; }
+.home-news { background:var(--soft); padding:16px 26px 18px; border-radius:12px; margin-top:23px; }
+.home-news h2 { font:700 20px/1.4 var(--font-serif); }
+.home-news button, .writing-feedback button { cursor:pointer; color:var(--copper); min-height:40px; font-size:14px; }
+.home-news a { display:grid; grid-template-columns:102px 1fr 18px; align-items:baseline; padding:5px 0; gap:12px; font-size:15px; }
+.home-news time { font:13px/1.6 ui-monospace,Menlo,monospace; color:var(--muted); }
+.home-news a span:last-child { color:var(--copper); text-align:right; }
+.home-news a:hover, .writing-grid a:hover strong { color:var(--copper); }
+.home-project { display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center; padding:22px 0; border-bottom:1px solid var(--rule); }
+.home-project h3 { font:700 22px/1.4 var(--font-serif); margin:4px 0 6px; text-wrap:balance; }
+.home-project p, .writing-report p { font-size:15px; color:var(--muted); line-height:1.8; }
+.home-project img { width:202px; height:auto; border-radius:6px; background:white; }
+.home-label { font-size:13px; font-weight:550; color:var(--copper); letter-spacing:.035em; }
+.home-link { display:inline-block; font-size:14px; font-weight:550; color:var(--copper); margin-top:10px; }
+.home-project>.home-link { white-space:nowrap; margin:0; }
+.home-project:hover .home-link, .writing-report:hover .home-link, .writing-series a:hover, .home-news button:hover, .writing-feedback button:hover { text-decoration:underline; text-underline-offset:4px; }
+.home-education li { display:grid; grid-template-columns:100px auto 1fr; gap:0 24px; margin-top:12px; color:var(--muted); }
+.home-education strong { color:var(--ink); font-weight:550; }
+.writing-switch { display:flex; align-items:center; gap:7px; min-height:44px; font-size:14px; color:var(--muted); cursor:pointer; }
+.writing-switch input { width:16px; height:16px; accent-color:var(--copper); }
+.writing-tools { margin-top:18px; flex-wrap:wrap; }
+.writing-tools input { flex:1 1 230px; max-width:320px; min-width:0; border:1px solid var(--rule); border-radius:8px; padding:9px 14px; font-size:14px; }
+.writing-tools input:focus-visible { outline:2px solid var(--copper); outline-offset:2px; }
+.writing-tools input::placeholder { color:var(--muted); }
+.writing-filters { display:flex; flex-wrap:wrap; gap:4px; }
+.writing-filters button { font-size:14px; border-radius:7px; padding:6px 12px; cursor:pointer; min-height:40px; }
+.writing-filters button:hover { color:var(--copper); }
+.writing-filters [aria-pressed=true] { background:var(--paper); color:var(--copper); font-weight:600; }
+.writing-feedback { font-size:14px; color:var(--muted); }
+.writing-feedback button { margin-left:1rem; }
+.writing-group { margin-top:26px; }
+.writing-group h3 { font:700 24px/1.4 var(--font-serif); }
+.writing-group h4 { font:700 20px/1.4 var(--font-serif); margin:24px 0 10px; }
+.writing-report { display:flex; justify-content:space-between; align-items:center; padding:15px 24px; background:var(--paper); border-left:3px solid #bf8144; border-radius:5px 10px 10px 5px; margin-top:16px; gap:16px; }
+.writing-report h4 { font-size:21px; margin:5px 0 3px; }
+.writing-report img { width:75px; height:auto; box-shadow:0 2px 9px #1818281c; transform:rotate(2deg); margin-right:5px; }
+.writing-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.writing-grid a { display:flex; height:100%; align-items:center; gap:15px; padding:12px; border:1px solid var(--rule); border-radius:10px; line-height:1.55; }
+.writing-grid a:hover { border-color:var(--copper); }
+.writing-grid img { flex:none; width:94px; height:74px; border-radius:5px; object-fit:contain; background:white; }
+.writing-grid .wide-art { object-fit:cover; }
+.writing-grid strong { font-size:16px; font-weight:600; }
+.writing-grid small { font-size:13px; color:var(--muted); display:block; margin-top:2px; }
+.writing-series { display:grid; grid-template-columns:34% 1fr; padding:10px 0; border-bottom:1px solid var(--rule); align-items:baseline; }
+.writing-series h4 { font:600 17px/1.5 var(--font-sans); margin:0; padding-right:12px; }
+.writing-series ul { display:flex; gap:4px 18px; flex-wrap:wrap; }
+.writing-series a { display:inline-block; font-size:14px; color:var(--copper); padding:8px 0; }
+.writing-dates { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:2px 14px; color:var(--muted); margin-top:6px; font:400 13px/1.6 var(--font-sans); font-variant-numeric:tabular-nums; }
+.writing-dates time { white-space:nowrap; }
+.writing-desk { display:block; width:fit-content; margin:16px 0 0 auto; padding:8px 0; color:var(--muted); font-size:14px; text-decoration:underline; text-underline-offset:3px; }
+
+@media(min-width:1024px) {
+  .home-layout .profile-card { max-height:calc(100dvh - 120px); overflow-y:auto; scrollbar-width:thin; }
+  .home-layout .profile-summary, .home-layout .profile-social { margin-top:16px; }
+}
+/* English labels wrap onto extra lines in the sticky sidebar. */
+@media(min-width:1024px) and (min-height:740px) {
+  html:lang(en) .home-layout .profile-image { max-width:clamp(138px, calc(100dvh - 655px), 235px); }
+}
+@media(min-width:1024px) and (min-height:740px) and (max-height:840px) {
+  html:lang(en) .home-layout .profile-image { max-width:clamp(138px, calc(100dvh - 600px), 235px); }
+}
+@media(max-height:739px) {
+  .home-layout .profile-card { max-height:none; overflow:visible; }
+}
+@media(max-width:1140px) {
+  .home-layout { gap:40px; padding:32px; }
+  .writing-grid a { gap:10px; }
+  .writing-grid img { width:76px; height:64px; }
+  .home-project img { width:160px; }
+  .writing-tools input { max-width:none; }
+}
+@media(max-width:1023px) {
+  .home-layout { display:block; max-width:850px; padding:24px; }
+  .home-layout .profile-card { margin-bottom:28px; }
+  .writing-tools input { flex-basis:100%; }
+}
+@media(max-width:700px) {
+  .home-layout { padding:24px 20px 32px; }
+  .home-main .section-title { font-size:26px; }
+  .home-main>section+section { margin-top:30px; }
+  .home-intro { font-size:15px; line-height:1.85; margin-top:8px; }
+  .home-news { padding:10px 15px 14px; margin-top:18px; }
+  .home-news h2 { font-size:18px; }
+  .home-news a { grid-template-columns:60px 1fr; gap:6px; font-size:14px; }
+  .home-news time { font-size:12px; }
+  .home-news a span:last-child, .home-project img, .writing-report img { display:none; }
+  .home-project { display:block; padding:16px 0; }
+  .home-project h3 { font-size:20px; }
+  .home-project p { font-size:14px; }
+  .home-project>.home-link { margin-top:8px; }
+  .home-education li { grid-template-columns:78px 1fr; gap:1px 12px; font-size:14px; }
+  .home-education li span:last-child { grid-column:2; }
+  .writing-group h3 { font-size:22px; }
+  .writing-group h4 { font-size:19px; }
+  .writing-report { padding:15px; }
+  .writing-tools input { font-size:16px; }
+  .writing-filters { gap:2px; }
+  .writing-filters button { font-size:13px; padding:6px 9px; }
+  .writing-grid, .writing-series { grid-template-columns:1fr; }
+  .writing-grid a { gap:16px; padding:10px; }
+  .writing-series h4 { font-size:17px; }
+  .writing-series a { min-height:44px; }
+  .writing-dates { font-size:12px; }
+}
